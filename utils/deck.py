@@ -1,7 +1,7 @@
 def create_card(rank:str,suite:str) -> dict:
 
     create = {"r": rank, "s": suite, "v": None}
-
+    
     if rank == "2":
         create["v"] = 2
     elif rank == "3":
@@ -35,16 +35,27 @@ def create_card(rank:str,suite:str) -> dict:
 def compare_cards(p1_card:dict, p2_card:dict) -> str:
 
         if p1_card["value"] > p2_card["value"]:
+
             return "p1 won"
+        
         elif p2_card["value"] > p1_card["value"]:
+
             return "p2 won"
+        
         elif p2_card["value"] == p1_card["value"]:
+
             return "WAR"
         
 
 def create_deck() -> list[dict]:
    
-    return [{"key":None}]
+    deck = []
+    for i in "H","C","D","S":
+        for j in "2","3","4","5","6","7","8","9","10","J","Q","K","J":
+            deck.append(create_card(j,i))
+
+    return deck
+
 
 def shuffle(deck:list[dict]) -> list[dict]:
 
